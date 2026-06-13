@@ -2329,116 +2329,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   // #29 لوحة المتصدرين
   void _showLeaderboard() {
-    showModalBottomSheet(
+    showDialog(
       context: context,
-      backgroundColor: _surface,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-      builder: (ctx) => DraggableScrollableSheet(
-        expand: false,
-        initialChildSize: 0.55,
-        maxChildSize: 0.85,
-        builder: (_, sc) => Column(
-          children: [
-            const SizedBox(height: 12),
-            Container(width: 36, height: 4,
-                decoration: BoxDecoration(color: _border, borderRadius: BorderRadius.circular(2))),
-            const SizedBox(height: 14),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Row(children: [
-                const Icon(Icons.leaderboard_rounded, color: _gold, size: 18),
-                const SizedBox(width: 8),
-                Text('أعلى المتصدرين', style: GoogleFonts.cairo(fontSize: 16, fontWeight: FontWeight.w700, color: _textPrimary)),
-              ]),
-            ),
-            const SizedBox(height: 10),
-            Expanded(
-              child: FutureBuilder<QuerySnapshot>(
-                future: FirebaseFirestore.instance.collection('users')
-                    .orderBy('points', descending: true).limit(50).get(),
-                builder: (_, snap) {
-                  if (!snap.hasData) return Center(child: CircularProgressIndicator(color: _tAccent, strokeWidth: 2));
-                  final docs    = snap.data!.docs;
-                  final myUid   = FirebaseAuth.instance.currentUser?.uid ?? '';
-                  // #46 ابحث عن رتبة المستخدم الحالي
-                  final myRank  = docs.indexWhere((d) => d.id == myUid) + 1;
-                  return Column(children: [
-                    // #46 شريط رتبتي
-                    if (myRank > 0)
-                      Container(
-                        margin: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                        decoration: BoxDecoration(
-                          color: _tAccent.withValues(alpha: 0.08),
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: _tAccent.withValues(alpha: 0.25)),
-                        ),
-                        child: Row(children: [
-                          Icon(Icons.person_rounded, color: _tAccent, size: 16),
-                          const SizedBox(width: 8),
-                          Text('رتبتك: #$myRank من أصل ${docs.length}',
-                              style: GoogleFonts.cairo(fontSize: 13, color: _tAccent, fontWeight: FontWeight.w700)),
-                        ]),
-                      ),
-                    Expanded(
-                      child: ListView.builder(
-                        controller: sc,
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                        itemCount: docs.length,
-                        itemBuilder: (_, i) {
-                          final d   = docs[i].data() as Map<String, dynamic>;
-                          final n   = (d['displayName'] as String?) ?? 'مجهول';
-                          final pts = (d['points'] as num?)?.toInt() ?? 0;
-                          final pic = d['profilePicture'] as String?;
-                          final isMe = docs[i].id == myUid;
-                          const medals = ['🥇','🥈','🥉'];
-                          return Container(
-                            margin: const EdgeInsets.only(bottom: 6),
-                            decoration: BoxDecoration(
-                              color: isMe ? _accent.withValues(alpha: 0.07) : Colors.transparent,
-                              borderRadius: BorderRadius.circular(10),
-                              border: isMe ? Border.all(color: _tAccent.withValues(alpha: 0.3)) : null,
-                            ),
-                            child: ListTile(
-                              contentPadding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                              leading: CircleAvatar(
-                                radius: 20,
-                                backgroundImage: (pic != null && pic.isNotEmpty)
-                                    ? NetworkImage(pic)
-                                    : null,
-                                backgroundColor: _surfaceHigh,
-                                child: (pic == null || pic.isEmpty)
-                                    ? ClipOval(child: Image.asset('logo.png', fit: BoxFit.cover, alignment: Alignment.topCenter))
-                                    : null,
-                              ),
-                              title: Row(children: [
-                                if (i < 3) Text('${medals[i]} ', style: const TextStyle(fontSize: 16)),
-                                Text(n, style: GoogleFonts.cairo(fontSize: 13,
-                                    color: isMe ? _accent : _textPrimary,
-                                    fontWeight: isMe ? FontWeight.w700 : FontWeight.normal)),
-                                if (isMe) ...[const SizedBox(width: 6),
-                                  Text('(أنت)', style: GoogleFonts.cairo(fontSize: 10, color: _tAccent))],
-                              ]),
-                              trailing: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                                decoration: BoxDecoration(color: _gold.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(8)),
-                                child: Text('$pts نقطة', style: GoogleFonts.cairo(fontSize: 12, color: _gold, fontWeight: FontWeight.w700)),
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  ]);
-                },
-              ),
-            ),
-          ],
-        ),
+      builder: (ctx) => AlertDialog(
+        backgroundColor: _surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        content: Column(mainAxisSize: MainAxisSize.min, children: [
+          const Icon(Icons.leaderboard_rounded, color: _gold, size: 48),
+          const SizedBox(height: 12),
+          Text('قريباً', style: GoogleFonts.cairo(fontSize: 20, fontWeight: FontWeight.w700, color: _textPrimary)),
+          const SizedBox(height: 8),
+          Text('نعمل على لوحة المتصدرين\nستكون متاحة قريباً', textAlign: TextAlign.center,
+              style: GoogleFonts.cairo(fontSize: 13, color: _textSecondary, height: 1.6)),
+        ]),
       ),
     );
   }
+
 
   // #30 تحدي القراءة الأسبوعي
   void _showWeeklyChallenge() {
