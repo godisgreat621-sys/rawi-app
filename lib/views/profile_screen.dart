@@ -760,7 +760,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         Expanded(child: _statBox(Icons.rate_review_rounded, ratingsGiven.toString(), 'تقييم', tAccent,
                             onTap: _showRatedNovels)),
                       ]),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 10),
 
                       // #6 شارات الإنجاز — Grid 3 أعمدة
                       Builder(builder: (_) {
@@ -817,8 +817,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         return GestureDetector(
                           onTap: () => _showEditBioDialog(bio),
                           child: Container(
-                            margin: const EdgeInsets.only(bottom: 14),
-                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                            margin: const EdgeInsets.only(bottom: 10),
+                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
                             decoration: BoxDecoration(
                               color: _surface,
                               borderRadius: BorderRadius.circular(12),
@@ -850,7 +850,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         final secs = (userData?['weeklyReadingSeconds'] as num?)?.toInt() ?? 0;
                         final mins = secs ~/ 60;
                         return Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
                           decoration: BoxDecoration(
                             color: _surface,
                             borderRadius: BorderRadius.circular(12),
@@ -870,7 +870,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ]),
                         );
                       }),
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 8),
 
                       // ── الإعدادات الرئيسية ────────────────────────
                       _menuTile(Icons.bookmark_outline_rounded, 'المكتبة الخاصة',
@@ -878,7 +878,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       _menuTile(Icons.person_outline_rounded, 'تعديل الاسم',
                           subtitle: 'مرة كل 30 يوماً',
                           onTap: () => _showEditNameDialog(name, userData)),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 6),
 
                       // ── شبكة الإجراءات السريعة ─────────────────────
                       GridView.count(
@@ -2676,7 +2676,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       onTap: onTap,
       borderRadius: BorderRadius.circular(12),
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
+        padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 6),
         decoration: BoxDecoration(
           color: _surface,
           borderRadius: BorderRadius.circular(12),
@@ -2701,8 +2701,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        margin: const EdgeInsets.only(bottom: 8),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
+        margin: const EdgeInsets.only(bottom: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
         decoration: BoxDecoration(
           color: _surface,
           borderRadius: BorderRadius.circular(12),
