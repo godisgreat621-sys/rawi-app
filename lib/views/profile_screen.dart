@@ -887,7 +887,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         crossAxisCount: 4,
                         crossAxisSpacing: 8,
                         mainAxisSpacing: 8,
-                        childAspectRatio: 0.88,
+                        childAspectRatio: 1.15,
                         children: [
                           // الصف الأول — الكاتب والتفاعل
                           _gridAction(Icons.bar_chart_rounded,      'إحصائيات',    tAccent, _showWriterStats),
@@ -2676,7 +2676,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       onTap: onTap,
       borderRadius: BorderRadius.circular(12),
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 6),
         decoration: BoxDecoration(
           color: _surface,
           borderRadius: BorderRadius.circular(12),
@@ -2701,8 +2701,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        margin: const EdgeInsets.only(bottom: 10),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        margin: const EdgeInsets.only(bottom: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
         decoration: BoxDecoration(
           color: _surface,
           borderRadius: BorderRadius.circular(12),
