@@ -2751,10 +2751,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
           border: Border.all(color: _border),
         ),
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Icon(icon, color: color, size: 22),
-          const SizedBox(height: 6),
+          Icon(icon, color: color, size: 18),
+          const SizedBox(height: 4),
           Text(label,
-              style: GoogleFonts.cairo(fontSize: 10, color: _textPrimary,
+              style: GoogleFonts.cairo(fontSize: 11, color: _textPrimary,
                   fontWeight: FontWeight.w600),
               textAlign: TextAlign.center, maxLines: 1,
               overflow: TextOverflow.ellipsis),
@@ -2776,10 +2776,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
           border: Border.all(color: _border),
         ),
         child: Column(children: [
-          Icon(icon, color: color, size: 20),
-          const SizedBox(height: 5),
+          Icon(icon, color: color, size: 16),
+          const SizedBox(height: 4),
           Text(val, style: GoogleFonts.cairo(fontSize: 15, fontWeight: FontWeight.w700, color: _textPrimary)),
-          Text(label, style: GoogleFonts.cairo(fontSize: 9, color: _textSecondary)),
+          Text(label, style: GoogleFonts.cairo(fontSize: 10, color: _textSecondary)),
         ]),
       ),
     );
