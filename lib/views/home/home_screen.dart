@@ -282,14 +282,16 @@ class _HomeScreenState extends State<HomeScreen> {
             elevation: 0,
             title: _isSearching
                 ? Stack(
+                    alignment: Alignment.centerRight,
                     children: [
                       TextField(
                         controller: _searchController,
                         autofocus: true,
                         textDirection: TextDirection.rtl,
                         autocorrect: false,
+                        textAlignVertical: TextAlignVertical.center,
                         style: GoogleFonts.cairo(color: _textPrimary, fontSize: 15),
-                        decoration: const InputDecoration(border: InputBorder.none),
+                        decoration: const InputDecoration(border: InputBorder.none, isCollapsed: true),
                         onChanged: (v) {
                           _searchDebounce?.cancel();
                           _searchDebounce = Timer(const Duration(milliseconds: 400), () {
