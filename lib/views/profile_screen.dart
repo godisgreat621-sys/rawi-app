@@ -2658,13 +2658,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
           border: Border.all(color: _border),
         ),
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Icon(icon, color: color, size: 18),
+          SizedBox(height: 22, child: Icon(icon, color: color, size: 18)),
           const SizedBox(height: 4),
-          Text(label,
-              style: GoogleFonts.cairo(fontSize: 11, color: _textPrimary,
-                  fontWeight: FontWeight.w600),
-              textAlign: TextAlign.center, maxLines: 1,
-              overflow: TextOverflow.ellipsis),
+          SizedBox(
+            height: 16,
+            child: Text(label,
+                style: GoogleFonts.cairo(fontSize: 11, color: _textPrimary,
+                    fontWeight: FontWeight.w600),
+                textAlign: TextAlign.center, maxLines: 1,
+                overflow: TextOverflow.ellipsis),
+          ),
         ]),
       ),
     );
@@ -2682,11 +2685,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: _border),
         ),
-        child: Column(children: [
-          Icon(icon, color: color, size: 16),
-          const SizedBox(height: 4),
-          Text(val, style: GoogleFonts.cairo(fontSize: 15, fontWeight: FontWeight.w700, color: _textPrimary)),
-          Text(label, style: GoogleFonts.cairo(fontSize: 10, color: _textSecondary)),
+        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+          SizedBox(height: 20, child: Icon(icon, color: color, size: 16)),
+          const SizedBox(height: 3),
+          SizedBox(height: 20, child: Text(val, style: GoogleFonts.cairo(fontSize: 15, fontWeight: FontWeight.w700, color: _textPrimary))),
+          SizedBox(height: 14, child: Text(label, style: GoogleFonts.cairo(fontSize: 10, color: _textSecondary))),
         ]),
       ),
     );
