@@ -65,7 +65,6 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>
     _checkAutoLogout();     // #34
     _logLoginSession();     // #38
     _checkWhatsNew();       // #50
-    _checkIdlePenalty();
     _checkWriterReminder(); // #38
     _listenConnectivity();  // #48
     _checkOnboarding();     // #36
@@ -203,7 +202,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>
       WidgetsBinding.instance.addPostFrameCallback((_) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(
-            'لم تنشر منذ $daysSince أيام — نقاطك تُخصم كل 3 أيام خمول ⚠️',
+            'لم تنشر منذ $daysSince أيام — واصل الكتابة وابقَ نشطاً ✍️',
             style: GoogleFonts.cairo(fontSize: 12),
           ),
           backgroundColor: const Color(0xFFD4A843),
@@ -215,44 +214,6 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>
     }
   }
 
-  Future<void> _checkIdlePenalty() async {
-    final user = FirebaseAuth.instance.currentUser;
-    if (user == null) return;
-
-    final doc = await FirebaseFirestore.instance
-        .collection('users').doc(user.uid).get();
-    if (!doc.exists) return;
-
-    final data         = doc.data()!;
-    final lastActivity = (data['lastActivity'] as Timestamp?)?.toDate();
-    if (lastActivity == null) return;
-
-    final daysSince    = DateTime.now().difference(lastActivity).inDays;
-    final missedPeriods = daysSince ~/ 3;
-    if (missedPeriods == 0) return;
-
-    final appliedPeriods = (data['appliedIdlePeriods'] as int?) ?? 0;
-    final toApply        = missedPeriods - appliedPeriods;
-    if (toApply <= 0) return;
-
-    final currentPoints = (data['points'] as int?) ?? 0;
-    final newPoints     = (currentPoints - toApply * 10).clamp(0, 999999);
-
-    final batch = FirebaseFirestore.instance.batch();
-    final userRef = FirebaseFirestore.instance.collection('users').doc(user.uid);
-    batch.update(userRef, {
-      'points':             newPoints,
-      'appliedIdlePeriods': missedPeriods,
-    });
-    // سجل النقاط #18
-    final historyRef = userRef.collection('pointsHistory').doc();
-    batch.set(historyRef, {
-      'delta':     -(toApply * 10),
-      'reason':    'خصم خمول ($toApply فترة × 10 نقاط)',
-      'createdAt': FieldValue.serverTimestamp(),
-    });
-    await batch.commit();
-  }
 
   void _onItemTapped(int index) {
     if (_selectedIndex == index) return;

@@ -2584,10 +2584,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
           children: [
             _pointRow('15 نقطة', 'عند نشر فصل جديد (مرة واحدة كل 24 ساعة)'),
             _pointRow('5 نقاط',  'عند تقييم فصل لكاتب آخر'),
-            _pointRow('−10 نقاط', 'كل 3 أيام خمول بدون نشر أو تقييم، حتى الصفر'),
             const SizedBox(height: 15),
             Text(
-              'النقاط تعكس تفاعلك ومساهمتك في المجتمع — انشر وقيّم لتبقى نشطاً.',
+              'النقاط تعكس تفاعلك ومساهمتك في المجتمع — انشر وقيّم لتكسب أكثر.',
               style: GoogleFonts.cairo(fontSize: 12, color: _textSecondary),
             ),
           ],
